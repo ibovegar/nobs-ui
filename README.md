@@ -2,8 +2,28 @@
 
 The Nobs FS UI toolkit: one dark look (deep surfaces with hairlines, a pink accent, soft glows)
 in several colour themes (`plum`, `navy`, `taupe`, `brown`: `theme/themes.ts`) as theme tokens and
-React components. It lives in this monorepo for now and
-is set up to move to its own npm package.
+React components. Used by Nobs SimTools and Nobs Comms (MSFS 2024 panels).
+
+## Install
+
+Installed straight from this repo, pinned to a version tag:
+
+```jsonc
+// package.json
+"dependencies": { "@nobs/ui": "github:ibovegar/nobs-ui#v0.1.0" }
+```
+
+It ships as **TypeScript source** (no build step): the consumer compiles it with its own Vite
++ TypeScript, React 19 and CSS Modules, as both Nobs apps do. In Vite, keep it out of dependency
+pre-bundling so it is compiled like the app's own code:
+
+```ts
+// vite.config.ts
+optimizeDeps: { exclude: ['@nobs/ui'] }
+```
+
+A new version: change, `pnpm test && pnpm typecheck && pnpm lint`, add it to `CHANGELOG.md`,
+bump `version`, commit, tag `v<version>`, push with tags, then bump the tag in the consumers.
 
 ## Usage
 
@@ -92,14 +112,6 @@ import {
 
 - Public API is `src/index.ts`. No deep imports.
 - No app, sim or storage knowledge in here.
-- Relative imports only (no path aliases), so the source works when published.
+- Relative imports only (no path aliases): consumers compile the source as it is.
 - Must render in limited embedded browsers (MSFS Coherent): flexbox only, no `color-mix()`,
   and no `backdrop-filter`.
-
-## Extracting to npm (later)
-
-1. Move `packages/ui` to its own repo, or keep it here and publish from the workspace.
-2. Add a Vite library build (ESM + `.d.ts` via `vite-plugin-dts`, CSS emitted alongside) and
-   point `exports` at `dist/`.
-3. Drop `"private": true` and publish. Consumers then import `@nobs/ui` and
-   `@nobs/ui/base.css` exactly as SimTools does today.

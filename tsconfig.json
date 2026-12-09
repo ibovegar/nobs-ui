@@ -1,7 +1,25 @@
 {
-  "extends": "../../tsconfig.base.json",
+  // The toolkit ships as TypeScript source: consumers compile it with their own Vite +
+  // TypeScript. These settings match theirs (Nobs SimTools, Nobs Comms), including the ES2017
+  // lib: the sim's Coherent browser has nothing newer.
   "compilerOptions": {
-    "types": ["vite/client"]
+    "target": "es2022",
+    "lib": ["ES2017", "DOM", "DOM.Iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "types": ["vite/client"],
+    "strict": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "erasableSyntaxOnly": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true
   },
-  "include": ["src"]
+  "include": ["src", "vitest.config.ts"]
 }

@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes to `@nobs/ui`. The format is based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-09
+
+### Added
+
+- Extracted from Nobs SimTools (`packages/ui`, with its history) into its own repo, installed
+  from git by tag. Same components and theme as SimTools v0.14.0.

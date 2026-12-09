@@ -4,6 +4,7 @@
   "description": "Nobs FS UI toolkit: theme tokens, ThemeProvider and reusable React components.",
   "private": true,
   "type": "module",
+  "repository": "github:ibovegar/nobs-ui",
   "sideEffects": [
     "**/*.css"
   ],
@@ -12,7 +13,10 @@
     "./base.css": "./src/styles/base.css"
   },
   "scripts": {
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "biome check .",
+    "format": "biome check --write ."
   },
   "dependencies": {
     "@lineiconshq/free-icons": "^1.0.6",
@@ -24,6 +28,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.4.16",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "react": "^19.2.6",
@@ -31,5 +36,6 @@
     "typescript": "~6.0.2",
     "vite": "^8.0.12",
     "vitest": "^4.1.12"
-  }
+  },
+  "packageManager": "pnpm@12.21.0"
 }
