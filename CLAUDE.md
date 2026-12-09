@@ -31,5 +31,6 @@ their settings (`tsconfig.json` mirrors them).
 React 19, TypeScript 6, Vitest, Biome, pnpm. Single quotes, no semicolons, 2-space indent,
 100 columns. Before finishing: `pnpm test`, `pnpm typecheck`, `pnpm lint`.
 
-Solo developer: commit and push on `main`. A release: `CHANGELOG.md` section, bump `version`,
-tag `v<version>`, push with tags, then bump the tag in both consumers.
+Solo developer: commit on `main`; **push only when the user asks.** A release:
+`CHANGELOG.md` section, bump `version`, tag `v<version>`, push with tags (when the user says
+so: consumers install the tag from GitHub), then bump the tag in both consumers.
