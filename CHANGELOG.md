@@ -6,6 +6,15 @@ All notable changes to `@nobs/ui`. The format is based on
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-11
+
+### Fixed
+
+- `Tabs`: the selected underline on the tab's bottom edge in the sim, take two (0.1.1 still left
+  it under the label there). The tab and its icon and label share one fixed height, the new
+  `--tab-h` custom property, instead of the label stretching to 100 %, which the sim's browser
+  doesn't do inside a button. To change a tab bar's height, set `--tab-h` on its tabs.
+
 ## [0.1.1] - 2026-12-11
 
 ### Fixed
