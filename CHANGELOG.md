@@ -6,6 +6,13 @@ All notable changes to `@nobs/ui`. The format is based on
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-11
+
+### Fixed
+
+- `Tab` `iconOnly`: the selected underline is exactly as wide as the icon, no longer running
+  past it on the right (that run is for a label).
+
 ## [0.1.0] - 2026-12-09
 
 ### Added

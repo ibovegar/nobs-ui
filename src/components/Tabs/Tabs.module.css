@@ -120,6 +120,11 @@
   background: linear-gradient(90deg, var(--accent-warm), var(--accent-main));
 }
 
+/* An icon-only tab: exactly as wide as its icon (the run past a label would leave it lopsided). */
+.iconOnly .content > .underline {
+  right: 0;
+}
+
 .tabLabel {
   white-space: nowrap;
   overflow: hidden;
