@@ -36,7 +36,12 @@ export interface PopoverProps {
    * nearest ancestor with the `data-popover-boundary` attribute, else the window.
    */
   boundary?: Element | null
-  /** Where to render it. Default: `document.body`. */
+  /**
+   * Where to render it. Default: the boundary (`boundary`, or the anchor's nearest
+   * `data-popover-boundary` ancestor), else `document.body`. Inside the boundary matters in the
+   * sim: it only passes clicks to a toolbar panel while the mouse is over an element inside
+   * the panel's frame, so a popover drawn on the body would swallow every click until closed.
+   */
   container?: HTMLElement
   /**
    * Width: `sm` for a word or two, `md` (default) for a sentence, `lg` for a short
@@ -82,16 +87,23 @@ const offset = (origin: PopoverOrigin['vertical' | 'horizontal'], size: number) 
   return origin === 'bottom' || origin === 'right' ? size : 0
 }
 
+/** The boundary to draw in: an element, so the sim passes clicks on the popover to the panel. */
+function host(boundary: Element | null | undefined, anchorEl: Element | null | undefined) {
+  const within = boundary ?? anchorEl?.closest(`[${POPOVER_BOUNDARY}]`)
+  return within instanceof HTMLElement ? within : undefined
+}
+
 /**
  * A floating panel attached to an element. The caller controls `open` and `anchorEl` and
  * handles `onClose`; `anchorOrigin` and `transformOrigin` choose which point of the anchor
  * meets which point of the popover.
  * There is no built-in trigger, and nothing depends on hover (there is none in VR).
  *
- * It is drawn on `document.body` (or `container`) with fixed positioning, so a parent that
- * clips its contents never cuts it off. A modal one sits on an invisible full-screen
- * backdrop and closes on a press anywhere outside it. It is kept `marginThreshold` px inside the screen, and follows its
- * anchor when the page scrolls or resizes.
+ * It is drawn in its boundary (else on `document.body`, or in `container`) with fixed
+ * positioning, so a parent that clips its contents never cuts it off. A modal one sits on an
+ * invisible full-screen backdrop and closes on a press anywhere outside it. It is kept
+ * `marginThreshold` px inside the screen, and follows its anchor when the page scrolls or
+ * resizes.
  */
 export function Popover(props: PopoverProps) {
   const {
@@ -221,6 +233,6 @@ export function Popover(props: PopoverProps) {
     ) : (
       paper
     ),
-    container ?? document.body,
+    container ?? host(boundary, anchorEl) ?? document.body,
   )
 }
